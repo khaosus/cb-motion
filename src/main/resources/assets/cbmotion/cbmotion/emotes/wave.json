@@ -1,0 +1,89 @@
+{
+ "name": "Wave",
+ "author": "CreateBuilders",
+ "description": "A friendly wave: right arm out, the forearm waving from the elbow. Made for CBMotion (MIT, see LICENSE).",
+ "emote": {
+  "beginTick": 0,
+  "endTick": 44,
+  "stopTick": 50,
+  "degrees": true,
+  "moves": [
+   {
+    "tick": 6,
+    "easing": "InOutSine",
+    "rightArm": {
+     "pitch": -12,
+     "yaw": 0,
+     "roll": 88,
+     "bend": 70,
+     "axis": 90
+    },
+    "head": {
+     "roll": -5
+    }
+   },
+   {
+    "tick": 11,
+    "easing": "InOutSine",
+    "rightArm": {
+     "roll": 92,
+     "bend": 85
+    }
+   },
+   {
+    "tick": 16,
+    "easing": "InOutSine",
+    "rightArm": {
+     "roll": 86,
+     "bend": 48
+    }
+   },
+   {
+    "tick": 21,
+    "easing": "InOutSine",
+    "rightArm": {
+     "roll": 92,
+     "bend": 85
+    }
+   },
+   {
+    "tick": 26,
+    "easing": "InOutSine",
+    "rightArm": {
+     "roll": 86,
+     "bend": 48
+    }
+   },
+   {
+    "tick": 31,
+    "easing": "InOutSine",
+    "rightArm": {
+     "roll": 92,
+     "bend": 85
+    }
+   },
+   {
+    "tick": 36,
+    "easing": "InOutSine",
+    "rightArm": {
+     "roll": 86,
+     "bend": 48
+    }
+   },
+   {
+    "tick": 44,
+    "easing": "InOutSine",
+    "rightArm": {
+     "pitch": 0,
+     "yaw": 0,
+     "roll": 0,
+     "bend": 0,
+     "axis": 90
+    },
+    "head": {
+     "roll": 0
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,18 @@
+# build output and IDE files
+.gradle/
+build/
+run/
+logs/
+out/
+bin/
+.idea/
+*.iml
+src/generated/
+repo/
+# no binaries in this repo (the Gradle wrapper jar too: run `gradle wrapper` once, or use a local Gradle 8.x)
+*.jar
+*.zip
+# never: lab data, secrets
+*.jfr
+*.log
+.env

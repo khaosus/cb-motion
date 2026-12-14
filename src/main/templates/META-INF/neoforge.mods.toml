@@ -1,0 +1,32 @@
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="${mod_license}"
+issueTrackerURL="https://github.com/khaosus/cb-motion/issues"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+authors="${mod_authors}"
+displayURL="https://github.com/khaosus/cb-motion"
+# Client-only: servers don't need it, and players with or without it can join any server.
+displayTest="IGNORE_ALL_VERSION"
+description='''
+Whole-body player motion. Elbows and knees bend, the body leans and sways from the hips, feet stay on the ground, and walking, running, sneaking, jumping and landing all move together. Held items stay in the bent hand.
+
+Client-only and works on any server. Other players look the same to you whether or not they have it.
+'''
+
+[[dependencies.${mod_id}]]
+    modId="neoforge"
+    type="required"
+    versionRange="${neo_version_range}"
+    ordering="NONE"
+    side="CLIENT"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="CLIENT"
