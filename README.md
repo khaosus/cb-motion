@@ -15,6 +15,17 @@ planted, and walking, running, sneaking, jumping and landing flow into each othe
   limbs. Capes hang from the shoulders, wherever the body is.
 - **First person is unchanged:** your own arm in first person looks exactly like vanilla.
 
+## Eyes and blinking
+
+- Player faces get living eyes: CBMotion finds the eyes in each skin's own face pixels (once per skin) and draws
+  whites and a pupil on top. The pupils lead head turns and glance around now and then, and players blink every few
+  seconds.
+- Skins where the eyes aren't clear (masks, visors, sunglasses, very stylised faces) keep their normal face.
+- No eyes are drawn for invisible players, spectators, your own first-person view, or a head under a pumpkin, skull or
+  other non-armor head item. Eyes close while sleeping or just after being hurt.
+- Skins that already blink through Entity Texture Features keep that blink (no double blink).
+- Drawn with the player model in the same texture: no extra draw calls.
+
 ## Emotes from resource packs
 
 CBMotion plays emotes on its own rig, with the elbow, knee and waist bends, and ships with ONE emote: **Wave**.
@@ -43,6 +54,7 @@ same joints CBMotion uses for walking.
 - You see every player move this way, whether or not they have CBMotion. Other people see your new motion only if
   they have it too.
 - Settings: `config/cbmotion-client.toml`: `motion = true` (set it to `false` to switch the motion off), `emotes = true`.
+  Eyes: `eyes`, `blink`, `glance` (all `true`), `eyeDistance = 16` (blocks).
 
 ## Requirements
 
@@ -54,7 +66,7 @@ same joints CBMotion uses for walking.
 Entity Model Features 3.3.15, Entity Texture Features 7.2.8, Emotecraft 2.4.12 (Player Animator 2.0.1), Better Combat
 2.4.0, 3D Skin Layers 1.11.4, Sodium 0.8.13, Iris 1.8.14 with Photon shaders.
 
-## Known limits (0.1.0)
+## Known limits (0.2.0)
 
 - Armor models that other mods draw themselves (custom armor renderers) do not bend.
 - With 3D Skin Layers, the outer skin layer on arms and legs is drawn flat (as in vanilla without that mod) so that it

@@ -73,6 +73,7 @@ public final class ClientInit {
             }
         }
         com.createbuilders.cbmotion.client.motion.MotionStore.clear();
+        com.createbuilders.cbmotion.client.eyes.Eyes.clear();
     }
 
     private static final Field MODEL_FIELD, LAYERS_FIELD, INNER_FIELD, OUTER_FIELD;

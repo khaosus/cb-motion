@@ -280,6 +280,7 @@ public final class MotionVars {
     public double thw;
     public double tph;
     public double trn;
+    public double tub;
     public double tuck;
     public double two;
     public double usd;

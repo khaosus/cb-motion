@@ -75,6 +75,7 @@ public class RigModel extends PlayerModel<AbstractClientPlayer> {
     public void setupAnim(AbstractClientPlayer player, float limbSwing, float limbSwingAmount, float ageInTicks,
                           float netHeadYaw, float headPitch) {
         super.setupAnim(player, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
+        eyePlayer = player; eyeAge = ageInTicks; eyeYaw = netHeadYaw;
         // the skin's overlay options (set by PlayerRenderer.setModelProperties before this call)
         boolean rs = rightSleeve.visible, ls = leftSleeve.visible, rp = rightPants.visible, lp = leftPants.visible,
                 jk = jacket.visible;
@@ -165,7 +166,14 @@ public class RigModel extends PlayerModel<AbstractClientPlayer> {
     public void renderToBuffer(PoseStack poseStack, VertexConsumer buffer, int light, int overlay, int color) {
         base.set(poseStack.last().pose());
         super.renderToBuffer(poseStack, buffer, light, overlay, color);
+        // eyes on the face, in the head's pose (docs/CBMOTION_EYES_DESIGN.md); only for the player set up just before
+        com.createbuilders.cbmotion.client.eyes.Eyes.render(eyePlayer, head, poseStack, buffer, light, overlay, color, eyeAge, eyeYaw);
+        eyePlayer = null;
     }
+
+    /** the player setupAnim ran for (the renderer always calls it right before renderToBuffer) */
+    private AbstractClientPlayer eyePlayer;
+    private float eyeAge, eyeYaw;
 
     /**
      * The cape layer hangs the cape from where vanilla's body is (its only body handling is a crouch tilt), so move
